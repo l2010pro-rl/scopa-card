@@ -22,8 +22,8 @@
 <!-- Manifest -->
 <link rel="manifest" href="manifest.json">
 <!-- Icone PWA -->
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v2.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v3.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512-v3.png">
 <style>
 :root {
   --primary: #3498db;
@@ -1246,197 +1246,88 @@ RESPONSIVE
     }
 }
 /* ═══════════════════════════════════════════════════
-EVENTO HALLOWEEN - DRAKE IL VAMPIRO
+CALENDARIO DELL'AVVENTO
 ═══════════════════════════════════════════════════ */
-#game-overlay.halloween-theme {
-    background: radial-gradient(circle at center, #2c0000, #0a0000);
+.advent-container {
+    background: rgba(0, 50, 0, 0.6); /* Verde scuro natalizio trasparente */
+    border: 2px solid #ff0000;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 10px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
 }
-#game-overlay.halloween-theme .table-zone {
-    border-color: rgba(255, 69, 0, 0.6);
-    box-shadow: inset 0 0 60px rgba(255, 69, 0, 0.3), 0 0 20px rgba(255, 69, 0, 0.2);
-    background: rgba(0, 0, 0, 0.4);
-}
-#game-overlay.halloween-theme .game-header {
-    background: rgba(20, 0, 0, 0.9);
-    border-bottom: 2px solid #ff4500;
-    box-shadow: 0 2px 20px rgba(255, 69, 0, 0.3);
-}
-#game-overlay.halloween-theme .hand-zone {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 69, 0, 0.3);
-}
-
-/* Overlay Drake */
-.drake-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.85); z-index: 3000;
-    display: none; justify-content: center; align-items: center; flex-direction: column;
-    pointer-events: none; backdrop-filter: blur(3px);
-}
-.drake-overlay.active { display: flex; animation: fadeIn 0.3s forwards; }
-.drake-character-img {
-    width: 220px; height: auto;
-    filter: drop-shadow(0 0 40px rgba(255, 0, 0, 0.8));
-    animation: drakeFloat 2.5s ease-in-out infinite;
-    transform-origin: bottom center;
-}
-.drake-text {
-    color: #ff4500; font-size: 2.2rem; font-weight: 900; text-transform: uppercase;
-    margin-top: 20px; text-shadow: 0 0 15px #ff0000, 2px 2px 0 #000;
-    animation: pulseText 1s infinite alternate; letter-spacing: 2px;
-}
-.drake-subtext {
-    font-size: 1.1rem; color: #fff; margin-top: 10px; opacity: 0.9;
-    text-shadow: 0 2px 4px black; font-weight: bold;
-}
-
-@keyframes drakeFloat {
-    0%, 100% { transform: translateY(0) scale(1) rotate(-2deg); }
-    50% { transform: translateY(-25px) scale(1.05) rotate(2deg); }
-}
-@keyframes pulseText {
-    from { transform: scale(1); opacity: 0.9; }
-    to { transform: scale(1.08); opacity: 1; text-shadow: 0 0 25px #ff0000; }
-}
-/* ═══════════════════════════════════════════════════
-VAMPIRE BOX HERO SECTION
-═══════════════════════════════════════════════════ */
-.vampire-hero-container {
-    width: 100%;
-    margin-bottom: 30px;
-    display: flex;
-    justify-content: center;
-}
-
-.busta-card.vampire-hero {
-    width: 100%;
-    max-width: 900px; /* Larghezza simile a 3 box normali */
-    border-color: #8e0000;
-    background: linear-gradient(135deg, rgba(40, 0, 0, 0.95), rgba(20, 0, 0, 0.98));
-    box-shadow: 0 0 40px rgba(142, 0, 0, 0.5), inset 0 0 50px rgba(0,0,0,0.5);
-    display: flex;
-    flex-direction: row; /* Layout orizzontale per la hero */
-    align-items: center;
-    padding: 30px;
-    gap: 30px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 25px;
-}
-
-/* Effetto sfondo animato per la Vampire Hero */
-.busta-card.vampire-hero::before {
-    content: '';
-    position: absolute;
-    top: -50%; left: -50%; width: 200%; height: 200%;
-    background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 60%);
-    animation: vampirePulse 4s infinite ease-in-out;
-    pointer-events: none;
-}
-
-@keyframes vampirePulse {
-    0%, 100% { transform: scale(1); opacity: 0.5; }
-    50% { transform: scale(1.1); opacity: 0.8; }
-}
-
-.busta-card.vampire-hero:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 60px rgba(255, 0, 0, 0.7);
-}
-
-/* Contenitore immagine più grande */
-.vampire-hero .busta-icon-wrapper {
-    flex: 0 0 250px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-}
-
-.vampire-hero .busta-icon {
-    width: 220px;
-    height: 220px;
-    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.8));
-    animation: float 3s ease-in-out infinite;
-}
-
-/* Contenuto testuale a destra */
-.vampire-hero .busta-content {
-    flex: 1;
-    text-align: left;
-    z-index: 2;
-    color: white;
-}
-
-.vampire-hero h3 {
-    font-size: 2.5rem;
-    margin: 0 0 10px 0;
-    color: #ff4d4d;
-    text-transform: uppercase;
-    text-shadow: 0 0 10px rgba(255,0,0,0.5);
+.advent-header {
+    text-align: center;
+    color: #fff;
+    font-size: 1.8rem;
     font-weight: 900;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff0000, 2px 2px 0 #004d00;
 }
-
-.vampire-hero .busta-price {
-    font-size: 2rem;
-    color: var(--gold);
-    margin: 10px 0;
-    font-weight: bold;
-}
-
-.vampire-hero .btn-action.buy {
-    background: linear-gradient(135deg, #ff0000, #8b0000);
-    box-shadow: 0 5px 0 #5a0000;
-    font-size: 1.2rem;
-    padding: 12px 40px;
-    max-width: 250px;
-    margin: 15px 0;
-}
-
-.vampire-hero .busta-contents {
+.advent-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    font-size: 1rem;
-    opacity: 0.9;
-    margin-top: 15px;
-    background: rgba(0,0,0,0.3);
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,0,0,0.2);
+    grid-template-columns: repeat(5, 1fr); /* 5 colonne su PC */
+    gap: 12px;
 }
-
-/* Badge Aglio sulla Hero */
-.garlic-badge-hero {
-    position: absolute;
-    top: -15px;
-    right: -15px;
-    background: #fff;
-    color: #d35400;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
+.advent-cell {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 2.5rem;
-    border: 4px solid #d35400;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    z-index: 10;
+    min-height: 110px;
+    transition: all 0.3s;
+    position: relative;
+    cursor: pointer;
+}
+.advent-cell:hover:not(.locked):not(.claimed) {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffd700;
+}
+.advent-cell.locked {
+    opacity: 0.4;
+    filter: grayscale(1);
+    background: rgba(0, 0, 0, 0.3);
+    cursor: not-allowed;
+}
+.advent-cell.claimed {
+    background: rgba(46, 204, 113, 0.2);
+    border-color: #2ecc71;
+    cursor: default;
+}
+.advent-cell.available {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
     animation: pulseNode 2s infinite;
 }
+.advent-day-num {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.6);
+}
+.advent-icon {
+    font-size: 2.2rem;
+    margin: 5px 0;
+}
+.advent-label {
+    font-size: 0.75rem;
+    color: #fff;
+    font-weight: bold;
+    margin-top: 5px;
+}
 
-/* Responsive per mobile */
 @media (max-width: 768px) {
-    .busta-card.vampire-hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px;
+    .advent-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 colonne su mobile */
     }
-    .vampire-hero .busta-content { text-align: center; }
-    .vampire-hero .busta-contents { grid-template-columns: 1fr; }
-    .vampire-hero h3 { font-size: 1.8rem; }
 }
 </style>
 </head>
@@ -1493,20 +1384,23 @@ MAIN GAME (hidden until auth)
 ═══════════════════════════════════════════════════ -->
 <div id="app-container" style="display:none;">
 <div class="sidebar">
-<div class="logo-area">
-<div class="logo-text">SUPER<br>SCOPA</div>
-<div class="logo-sub">ROYALE EDITION</div>
-</div>
-<button class="menu-btn active" data-panel="arena" onclick="showPanel('arena')"><span class="menu-icon">⚔️</span> Lobby</button>
-<button class="menu-btn" data-panel="decks" onclick="showPanel('decks')"><span class="menu-icon">🃏</span> Mazzi</button>
-<button class="menu-btn" data-panel="shop" onclick="showPanel('shop')"><span class="menu-icon">🛒</span> Shop</button>
-<button class="menu-btn" data-panel="trophies" onclick="showPanel('trophies')"><span class="menu-icon">🛣️</span> Cammino</button>
-<button class="menu-btn" data-panel="events" onclick="showPanel('events')"><span class="menu-icon">📅</span> Eventi</button>
-<!-- Inserisci questo dentro .sidebar, dopo il button data-panel="keymaster" -->
-<button class="menu-btn" data-panel="leaderboard" onclick="showPanel('leaderboard')"><span class="menu-icon">🏆</span> Classifica</button>
-</button>
-<div style="flex-grow:1"></div>
-<button class="menu-btn" data-panel="settings" onclick="showPanel('settings')"><span class="menu-icon">⚙️</span> Settings</button>
+    <div class="logo-area">
+        <div class="logo-text">SUPER<br>SCOPA</div>
+        <div class="logo-sub">ROYALE EDITION</div>
+    </div>
+    <button class="menu-btn active" data-panel="arena" onclick="showPanel('arena')"><span class="menu-icon">⚔️</span> Lobby</button>
+    <button class="menu-btn" data-panel="decks" onclick="showPanel('decks')"><span class="menu-icon">🃏</span> Mazzi</button>
+    <button class="menu-btn" data-panel="shop" onclick="showPanel('shop')"><span class="menu-icon">🛒</span> Shop</button>
+    <button class="menu-btn" data-panel="trophies" onclick="showPanel('trophies')"><span class="menu-icon">🛣️</span> Cammino</button>
+    <button class="menu-btn" data-panel="events" onclick="showPanel('events')"><span class="menu-icon">📅</span> Eventi</button>
+    
+    <!-- AGGIUNTO TASTO AVVENTO -->
+    <button class="menu-btn" data-panel="avvento" onclick="showPanel('avvento')"><span class="menu-icon">🎄</span> Avvento</button>
+    
+    <button class="menu-btn" data-panel="leaderboard" onclick="showPanel('leaderboard')"><span class="menu-icon">🏆</span> Classifica</button>
+    
+    <div style="flex-grow:1"></div>
+    <button class="menu-btn" data-panel="settings" onclick="showPanel('settings')"><span class="menu-icon">⚙️</span> Settings</button>
 </div>
 <div class="main-content">
 <div class="top-bar">
@@ -1567,9 +1461,11 @@ MAIN GAME (hidden until auth)
     <div style="display:flex;flex-direction:column;gap:8px;">
         <label for="language-select" style="font-size:0.9rem;font-weight:bold;opacity:0.9;">Seleziona la lingua dell'interfaccia:</label>
         <select id="language-select" onchange="changeLanguage(this.value)" style="width:100%;padding:12px;border-radius:10px;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);color:white;font-size:1rem;font-family:inherit;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat;background-position:right 12px top 50%;background-size:12px auto;">
-            <option value="it">I Italiano</option>
+            <option value="it">🇮🇹 Italiano</option>
             <option value="en">🇬🇧 English</option>
-            <option value="de">D Deutsch</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="esp">🇪🇸 Español</option>
+            <option value="cn">🇨🇳 中文</option>
         </select>
         <small style="opacity:0.6;font-size:0.75rem;margin-top:4px;">Select interface language</small>
     </div>
@@ -1610,30 +1506,36 @@ MAIN GAME (hidden until auth)
 </div>
 
 <!-- DECKS -->
+<!-- DECKS -->
 <div id="panel-decks" class="panel">
-<div class="panel-header">Collezione</div>
-<div class="section-tabs">
-<button class="tab-btn active" onclick="switchDeckTab('decks')">🃏 Mazzi</button>
-<button class="tab-btn" onclick="switchDeckTab('pins')">📌 Pins</button>
-</div>
-<div id="decks-grid-container">
-<div class="deck-search-container">
-<span style="font-size:1.2rem;margin-right:10px;opacity:0.7;">🔍</span>
-<input type="text" id="deck-search-input" class="deck-search-input" placeholder="Cerca mazzo per nome..." oninput="filterDecks(this.value)">
-<button class="deck-search-clear" id="deck-search-clear" onclick="clearDeckSearch()">✕</button>
-</div>
-<div class="grid-container" id="decks-grid"></div>
-<div class="no-results-message" id="no-results-decks">Nessun mazzo trovato 😕</div>
-</div>
-<div id="pins-grid-container" style="display:none;">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
-<h3 style="margin:0;">I Tuoi Pins</h3>
-<button class="btn-action" style="width:auto;padding:8px 15px;" onclick="showPanel('shop');switchShopTab('mazzi-pin')">Vai allo Shop</button>
-</div>
-<div class="pin-grid" id="my-pins-grid"></div>
-<h3 style="margin-top:30px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:10px;">Catalogo Pins</h3>
-<div class="pin-grid" id="shop-pins-grid"></div>
-</div>
+    <div class="panel-header" id="deck-panel-title">Collezione</div>
+    <div class="section-tabs">
+        <button class="tab-btn active" id="tab-btn-decks" onclick="switchDeckTab('decks')">🃏 Mazzi</button>
+        <button class="tab-btn" id="tab-btn-pins" onclick="switchDeckTab('pins')">📌 Pins</button>
+    </div>
+    
+    <!-- CONTENUTO MAZZI -->
+    <div id="decks-grid-container">
+        <div class="deck-search-container">
+            <span style="font-size:1.2rem;margin-right:10px;opacity:0.7;">🔍</span>
+            <input type="text" id="deck-search-input" class="deck-search-input" placeholder="Cerca mazzo per nome..." oninput="filterDecks(this.value)">
+            <button class="deck-search-clear" id="deck-search-clear" onclick="clearDeckSearch()">✕</button>
+        </div>
+        <div class="grid-container" id="decks-grid"></div>
+        <div class="no-results-message" id="no-results-decks">Nessun mazzo trovato 😕</div>
+    </div>
+
+    <!-- CONTENUTO PINS -->
+    <div id="pins-grid-container" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+            <h3 id="pins-my-title" style="margin:0;">I Tuoi Pins</h3>
+            <button class="btn-action" id="pins-go-shop-btn" style="width:auto;padding:8px 15px;" onclick="showPanel('shop');switchShopTab('mazzi-pin')">Vai allo Shop</button>
+        </div>
+        <div class="pin-grid" id="my-pins-grid"></div>
+        
+        <h3 id="pins-catalog-title" style="margin-top:30px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:10px;">Catalogo Pins</h3>
+        <div class="pin-grid" id="shop-pins-grid"></div>
+    </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════
@@ -1675,35 +1577,7 @@ SHOP - NUOVO LAYOUT CON TAB
 <!-- TAB 2: BUSTE -->
 <div class="shop-tab-content" id="shoptab-buste">
     
-    <!-- VAMPIRE BOX HERO SECTION (IN CIMA) -->
-    <div class="vampire-hero-container">
-        <div class="busta-card vampire-hero">
-            <div class="garlic-badge-hero">🧄</div>
-            
-            <!-- Immagine Grande a Sinistra -->
-            <div class="busta-icon-wrapper">
-                <img src="vampirebox.png" class="busta-icon" alt="Vampire Box" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iIzhlMDAwMCIvPjx0ZXh0IHg9IjUwIiB5PSI2NSIgZm9udC1zaXplPSI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+nqzwvdGV4dD48L3N2Zz4='">
-            </div>
-
-            <!-- Contenuto a Destra -->
-            <div class="busta-content">
-                <h3>Vampire Box</h3>
-                <p style="opacity:0.8; margin-bottom:10px;">La cassa leggendaria per i cacciatori di vampiri!</p>
-                
-                <div class="busta-price">149 💎</div>
-                
-                <button class="btn-action buy" onclick="buyAndOpenChest('vampire')">APRI ORA</button>
-                
-                <div class="busta-contents">
-                    <div>🪙 Monete (2000-2500)</div>
-                    <div>💎 Gemme (30-60)</div>
-                    <div>🎟️ Biglietti (4000-5500)</div>
-                    <div> Mazzi & Pin Rari</div>
-                    <div style="grid-column: span 2; color:#ff9999; font-weight:bold;">🧄 Aglio (10-25) - Anti-Drake!</div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- GRIGLIA STANDARD SOTTO -->
     <div style="text-align:center;margin-bottom:20px;">
@@ -1886,18 +1760,34 @@ SHOP - NUOVO LAYOUT CON TAB
   
   <!-- TAB 3: EVENTI SPECIALI (sblocca a 100 coppe) -->
   <div class="events-tab-content" id="eventtab-speciali">
-<!-- Dentro <div class="events-tab-content" id="eventtab-speciali"> -->
-<div class="grid-container">
-    <div class="card-item" style="border-color: #ff4500; background: rgba(50, 0, 0, 0.6); box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);">
-        <div class="item-preview" style="font-size: 4rem;">🦇</div>
-        <h3 style="color: #ff9999;">Scopa & Drake</h3>
-        <p style="opacity: 0.8;">Attento al vampiro! Ruba carte a caso ogni turno.</p>
-        <button class="btn-action" onclick="startGame('halloween_special')" style="background: linear-gradient(135deg, #ff4500, #8b0000); box-shadow: 0 4px 0 #5a0000;">Gioca Ora</button>
+    <div class="grid-container">
+      <div style="grid-column: span 2; text-align: center; padding: 40px; opacity: 0.6;">
+        <div style="font-size: 4rem; margin-bottom: 15px;">🔜</div>
+        <h3>Prossimamente...</h3>
+        <p>Gli eventi speciali saranno disponibili presto!</p>
+      </div>
     </div>
-</div>
   </div>
 </div>
-
+<!-- PANELLO CALENDARIO DELL'AVVENTO -->
+<div id="panel-avvento" class="panel">
+    <div class="panel-header">
+        🎄 Calendario dell'Avvento
+        <button onclick="showPanel('arena')" style="background:rgba(255,255,255,0.1);border:none;color:white;padding:8px 15px;border-radius:10px;cursor:pointer;font-size:0.9rem;">← Torna alla Lobby</button>
+    </div>
+    
+    <div class="advent-container">
+        <div class="advent-header">🎁 25 Giorni di Regali 🎁</div>
+        <p style="text-align:center; color:#ccc; font-size:0.9rem; margin-bottom:15px;">
+            Riscatta un premio ogni giorno fino a Natale! I premi arretrati rimangono disponibili.
+        </p>
+        
+        <!-- Griglia del Calendario -->
+        <div class="advent-grid" id="advent-grid">
+            <!-- Generato via JS -->
+        </div>
+    </div>
+</div>
 <!-- LEADERBOARD PANEL -->
 <div id="panel-leaderboard" class="panel">
     <div class="panel-header">
@@ -2052,7 +1942,7 @@ SHOP - NUOVO LAYOUT CON TAB
 <!-- TUTOR -->
 <div id="tutor-overlay" class="tutor-container">
 <div class="tutor-bubble" id="tutor-text">Ciao! Sono la tua guida.<button class="tutor-next-btn">Avanti</button></div>
-<img src="drake.png" class="tutor-img" alt="Tutor">
+<img src="Tutor.png" class="tutor-img" alt="Tutor">
 </div>
 
 <!-- REVEAL OVERLAY -->
@@ -2703,6 +2593,13 @@ const PINS = [
 { id:'pin_zombie', icon:'<img src="pin/Emoji_051.png" style="width:100%;height:100%;object-fit:contain;">', price:200, locked:false, anim:'pin-anim-spin' },
 { id:'pin_blackcat', icon:'<img src="pin/Emoji_052.png" style="width:100%;height:100%;object-fit:contain;">', price:200, locked:false, anim:'pin-anim-bounce' },
 { id:'pin_candy', icon:'<img src="pin/Emoji_053.png" style="width:100%;height:100%;object-fit:contain;">', price:200, locked:false, anim:'pin-anim-bounce' },
+{ id:'pin_chtree', icon:'<img src="pin/Emoji_054.png" style="width:100%;height:100%;object-fit:contain;">', price:200, locked:false, anim:'pin-anim-shake' },
+{ id:'pin_gift', icon:'<img src="pin/Emoji_055.png" style="width:100%;height:100%;object-fit:contain;">', price:200, locked:false, anim:'pin-anim-bounce' },
+{ id:'pin_ita', icon:'<img src="pin/Emoji_056.png" style="width:100%;height:100%;object-fit:contain;">', price:300, locked:false, anim:'pin-anim-spin' },
+{ id:'pin_ing', icon:'<img src="pin/Emoji_057.png" style="width:100%;height:100%;object-fit:contain;">', price:300, locked:false, anim:'pin-anim-spin' },
+{ id:'pin_ger', icon:'<img src="pin/Emoji_058.png" style="width:100%;height:100%;object-fit:contain;">', price:300, locked:false, anim:'pin-anim-spin' },
+{ id:'pin_spa', icon:'<img src="pin/Emoji_059.png" style="width:100%;height:100%;object-fit:contain;">', price:300, locked:false, anim:'pin-anim-spin' },
+{ id:'pin_cin', icon:'<img src="pin/Emoji_060.png" style="width:100%;height:100%;object-fit:contain;">', price:300, locked:false, anim:'pin-anim-spin' },
 
 { id:'ex_classic_1', icon:'<img src="pin/Emoji_es_001.png" style="width:100%;height:100%;object-fit:contain;">', price:0, locked:true, anim:'pin-anim-bounce' },
 { id:'ex_classic_2', icon:'<img src="pin/Emoji_es_002.png" style="width:100%;height:100%;object-fit:contain;">', price:0, locked:true, anim:'pin-anim-spin' },
@@ -2759,9 +2656,51 @@ const PINS = [
 { id:'event_pin_key_6', icon:'<img src="pin/Emoji_ev_001_006.png" style="width:100%;height:100%;object-fit:contain;">', price:0, locked:true, anim:'pin-anim-shake', isEventPin:true, eventCost:1 },
 
 ];
+// ═══════════════════════════════════════════════════
+// CALENDARIO DELL'AVVENTO
+// ═══════════════════════════════════════════════════
+const ADVENT_REWARDS = [
+    null, // Indice 0 vuoto
+    { type: 'coins', amount: 500, icon: '🪙', label: '500 Monete' },       // Giorno 1
+    { type: 'gems', amount: 50, icon: '💎', label: '50 Gemme' },           // Giorno 2
+    { type: 'tickets', amount: 1000, icon: '🎟️', label: '1000 Ticket' },  // Giorno 3
+    { type: 'chest', chestType: 'classic', icon: '📦', label: '1 Box' },   // Giorno 4
+    { type: 'coins', amount: 1000, icon: '🪙', label: '1000 Monete' },     // Giorno 5
+    { type: 'chest', chestType: 'blue', icon: '🔷', label: '1 Blue Box' }, // Giorno 6
+    { type: 'gems', amount: 75, icon: '💎', label: '75 Gemme' },           // Giorno 7
+    { type: 'tickets', amount: 1500, icon: '🎟️', label: '1500 Ticket' },  // Giorno 8
+    { type: 'chest', chestType: 'classic', icon: '📦', label: '1 Box' },   // Giorno 9
+    { type: 'coins', amount: 1000, icon: '🪙', label: '1000 Monete' },     // Giorno 10
+    { type: 'gems', amount: 50, icon: '💎', label: '50 Gemme' },           // Giorno 11
+    { type: 'chest', chestType: 'green', icon: '🟩', label: '1 Green Box' },// Giorno 12
+    { type: 'tickets', amount: 1000, icon: '🎟️', label: '1000 Ticket' },  // Giorno 13
+    { type: 'chest', chestType: 'blue', icon: '🔷', label: '1 Blue Box' }, // Giorno 14
+    { type: 'gems', amount: 100, icon: '💎', label: '100 Gemme' },         // Giorno 15
+    { type: 'chest', chestType: 'classic', icon: '📦', label: '1 Box' },   // Giorno 16
+    { type: 'tickets', amount: 2000, icon: '🎟️', label: '2000 Ticket' },  // Giorno 17
+    { type: 'chest', chestType: 'green', icon: '🟩', label: '1 Green Box' },// Giorno 18
+    { type: 'chest', chestType: 'green', icon: '🟩', label: '1 Green Box' },// Giorno 19
+    { type: 'tickets', amount: 5000, icon: '🎟️', label: '5000 Ticket' },  // Giorno 20
+    { type: 'coins', amount: 3000, icon: '🪙', label: '3000 Monete' },     // Giorno 21
+    { type: 'gems', amount: 150, icon: '💎', label: '150 Gemme' },         // Giorno 22
+    { type: 'chest', chestType: 'green', icon: '🟩', label: '1 Green Box' },// Giorno 23
+    { type: 'tickets', amount: 5000, icon: '🎟️', label: '5000 Ticket' },  // Giorno 24
+    { type: 'chest', chestType: 'christmas', icon: '🎅', label: 'Christmas Box' } // Giorno 25
+];
+
+function getAdventDay() {
+    const now = new Date();
+    const month = now.getMonth(); // 0-11 (11 = Dicembre)
+    const day = now.getDate();
+    
+    // Attivo solo a Dicembre (mese 11)
+    if (month !== 11) return 0; 
+    if (day > 25) return 25; // Dopo il 25 resta bloccato al 25
+    return day;
+}
 const DEFAULT_STATE = {
     coins:1000, gems:50, tickets:0,
-    garlic: 0, //  NUOVO: Spicchi d'aglio per sconfiggere Drake
+    adventCalendarClaimed: [], // Array per tenere traccia dei giorni già riscattati (es: [1, 2, 5])
     ownedDecks:['classic'], selectedDeck:'classic', deckLevels:{},
 ownedPins:['pin_happy','pin_cry','pin_cool','pin_sleep'], selectedPin:'pin_happy',
 wins:0, totalScopas:0, totalCards:0, level:1, trophies:0,
@@ -2852,8 +2791,9 @@ function showPanel(id) {
   if (id === 'shop') { renderShop(); renderDailyShop(); }
   if (id === 'streak') renderStreak();
   if (id === 'trophies') renderTrophyRoad();
-  // 🆕 NUOVO: carica i toggle quando apri settings
-  if (id === 'settings') loadSettingsToggles();
+if (id === 'avvento') {
+        renderAdventCalendar();
+    }  if (id === 'settings') loadSettingsToggles();
 }
 
 // ─── SHOP TABS ─────────────────────────────────────
@@ -2872,13 +2812,7 @@ const target = document.getElementById(`mazzipin-${sub}`);
 if (target) target.classList.add('active');
 }
 
-function switchDeckTab(tab) {
-const decksContainer = document.getElementById('decks-grid-container');
-const pinsContainer = document.getElementById('pins-grid-container');
-const tabs = document.querySelectorAll('#panel-decks .tab-btn');
-if (tab === 'decks') { decksContainer.style.display = 'block'; pinsContainer.style.display = 'none'; tabs[0].classList.add('active'); tabs[1].classList.remove('active'); renderDecks(); }
-else { decksContainer.style.display = 'none'; pinsContainer.style.display = 'block'; tabs[0].classList.remove('active'); tabs[1].classList.add('active'); renderPins(); }
-}
+
 function switchEventTab(tab) {
   // Aggiorna bottoni tab
   document.querySelectorAll('.events-tab-btn').forEach(b => b.classList.remove('active'));
@@ -2964,46 +2898,7 @@ input.value = '';
 filterDecks('');
 input.focus();
 }
-function renderDecks() {
-  const grid = document.getElementById('decks-grid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  DECKS.forEach(d => {
-    const owned = state.ownedDecks.includes(d.id);
-    const selected = state.selectedDeck === d.id;
-    const level = state.deckLevels[d.id] || 0;
-    const canUpgrade = d.upgradable && level < 2;
-    const el = document.createElement('div');
-    el.className = `card-item ${selected ? 'selected' : ''} ${!owned ? 'locked' : ''}`;
-    el.setAttribute('data-deck-id', d.id);
-    el.setAttribute('data-deck-name', d.name.toLowerCase());
-    el.onclick = () => selectDeck(d.id);
-    let textColor = ['classic','panda','steampunk','velvet','clippy','urn','basketball'].includes(d.id) ? 'black' : 'white';
-    
-    // 🆕 LOGICA CORRETTA PER MAZZI EVENTO
-    let actionHtml;
-    if (d.isEvent) {
-      if (!owned) {
-        actionHtml = `<div style="color:#e67e22;font-size:0.8rem;">🧩 Evento Key Master</div>`;
-      } else if (selected) {
-        // ✅ Solo se è SELEZIONATO mostra "IN USO"
-        actionHtml = `<div style="color:var(--secondary);font-size:0.8rem;">IN USO</div>${canUpgrade ? `<button class="btn-action buy" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();upgradeDeck('${d.id}')">UPGRADE LVL${level+1} (${level===0?1000:2500} ️)</button>` : level > 0 ? `<div style="color:var(--gold);font-size:0.8rem;margin-top:5px;">⭐ MAX</div>` : ''}`;
-      } else {
-        // ✅ Se posseduto ma non selezionato, mostra "SELEZIONA"
-        actionHtml = `<button class="btn-action" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();selectDeck('${d.id}')">SELEZIONA</button>`;
-      }
-    } else if (!owned) {
-      actionHtml = `<div style="color:var(--danger);font-size:0.8rem;"> Bloccato</div>`;
-    } else if (selected) {
-      actionHtml = `<div style="color:var(--secondary);font-size:0.8rem;">IN USO</div>${canUpgrade ? `<button class="btn-action buy" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();upgradeDeck('${d.id}')">UPGRADE LVL${level+1} (${level===0?1000:2500} 🎟️)</button>` : level > 0 ? `<div style="color:var(--gold);font-size:0.8rem;margin-top:5px;">⭐ MAX</div>` : ''}`;
-    } else {
-      actionHtml = `<button class="btn-action" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();selectDeck('${d.id}')">SELEZIONA</button>`;
-    }
-    
-    el.innerHTML = `<div class="item-preview skin-${d.id}" style="color:${textColor}">${d.icon}</div><div style="font-weight:bold;font-size:0.9rem;">${d.name} ${level > 0 ? `<span style="color:var(--gold)">LVL${level}</span>` : ''}</div>${actionHtml}`;
-    grid.appendChild(el);
-  });
-}
+
 function selectDeck(id) {
   const deck = DECKS.find(d => d.id === id);
   
@@ -3189,11 +3084,11 @@ function buyPin(id, price) {
 
 // ─── DAILY WINS ─────────────────────────────────────
 const DAILY_WIN_REWARDS_EVENT = [
-  { slot:1, type:'vampirebox', icon:'🦇', label:'Vampire' },
-  { slot:2, type:'box', icon:'📦', label:'Box' },
-  { slot:3, type:'vampirebox', icon:'🦇', label:'Vampire' },
-  { slot:4, type:'box', icon:'📦', label:'Box' },
-  { slot:5, type:'vampirebox', icon:'🦇', label:'Vampire' },
+  { slot:1, type:'box', icon:'📦', label:'Box' },
+  { slot:2, type:null, icon:'_', label:'' },
+  { slot:3, type:'box', icon:'📦', label:'Box' },
+  { slot:4, type:null, icon:'_', label:'' },
+  { slot:5, type:'bluebox', icon:'🔷', label:'Blue Box' },
 ];
 
 const DAILY_WIN_REWARDS_NORMAL = [
@@ -3644,6 +3539,7 @@ const COLLECT_ANIM_DURATION = 800;
 function init() {
 renderDecks(); renderShop(); renderPins(); updateArenaPreview();
 renderTrophyRoad(); renderDailyShop(); renderStreak(); renderDailyWinsBar(); updateStreakTimer();renderKeyMasterPanel();
+    renderAdventCalendar(); // Aggiungi questa riga
 setInterval(updateStreakTimer, 1000);
 if (!state.hasAskedName) startTutorial();
 else if (!state.tutorialCompleted) { const tutor = document.getElementById('tutor-overlay'); if(tutor) tutor.classList.add('active'); tutorialStep = 1; updateTutorialText(); }
@@ -4268,123 +4164,351 @@ window.addEventListener('offline', () => {
 
 
 const TRANSLATIONS = {
-    it: {
-        // Menu Laterale
-        lobby: "Lobby", decks: "Mazzi", shop: "Shop", trophies: "Cammino", 
-        keymaster: "Key Master", events: "Eventi", settings: "Impostazioni",
-        // Risorse
-        coins: "Monete", gems: "Gemme", tickets: "Biglietti", wins: "VITTORIE",
-        // Lobby
-        deckInUse: "MAZZO IN USO", play: "GIOCA", classic: "Classico",
-        // Shop
-        offers: "Offerte", chests: "Buste", mazziPin: "Mazzi & Pin", resources: "Risorse",
-        redeemGift: "Riscatta Regalo", dailyOffers: "Offerte del Giorno",
-        buyNow: "APRI ORA", exchange: "SCAMBIA",
-        // Key Master
-        keys: "Chiavi", pieces: "Pezzi", puzzleProgress: "Progresso Puzzle",
-        eventChest: "Cassa Evento", openChest: "APRI (1 🗝️)",
-        exclusivePins: "Pin Esclusivi Evento", eventDecks: "Mazzi Evento",
-        // Settings
-        language: "Lingua / Language", langLabel: "Seleziona la lingua dell'interfaccia:", langSub: "Select interface language",
-        connection: "Connessione", hideSync: "Nascondi badge sync", hideSyncSub: "Rimuove \"Sincronizzato\" in basso a sinistra",
-        offlineBlock: "Blocco offline", offlineBlockSub: "Blocca il gioco se non connesso a internet",
-        account: "Account", resetData: "Reset progressi", logout: "Disconnetti",
-        // Game
-        cpu: "CPU", you: "TU", scope: "SCOPE", exit: "ESCI", deck: "MAZZO",
-        victory: "VITTORIA!", defeat: "SCONFITTA", draw: "PARITÀ", return: "TORNA",
-        cards: "Carte", denari: "Denari", settebello: "Settebello", primiera: "Primiera", scopas: "Scope",
-        // Profile
-        totalScopas: "Scope Totali", cardsTaken: "Carte Prese", victories: "Vittorie", level: "Livello",
-        streakDays: "Giorni consecutivi · Clicca per la streak", claimReward: "Riscuoti Premio",
-        // Streak
-        consecutiveDays: "Giorni Consecutivi", nextPrize: "Prossimo premio disponibile tra:",
-        // Trophy Road
-        trophyRoad: "Cammino dei Trofei", totalTrophies: "Trofei Totali", win: "Vinci", tie: "Pari", lose: "Perdi",
-        // Events
-        classics: "Classici", safe: "Sicuri", specials: "Speciali", locked: "🔒",
-        scopaAce: "Scopa d'Assi", unlockAt: "Sblocca a", available: "Disponibile!",
-        scopaClassic: "Scopa Classica", standardMode: "Modalità standard",
-        scopaSafe: "Scopa Sicura", noTrophies: "Nessun trofeo in gioco",
-        comingSoon: "Prossimamente...", soonDesc: "Gli eventi speciali saranno disponibili presto!"
-    },
-    en: {
-        // Sidebar
-        lobby: "Lobby", decks: "Decks", shop: "Shop", trophies: "Path", 
-        keymaster: "Key Master", events: "Events", settings: "Settings",
-        // Resources
-        coins: "Coins", gems: "Gems", tickets: "Tickets", wins: "WINS",
-        // Lobby
-        deckInUse: "DECK IN USE", play: "PLAY", classic: "Classic",
-        // Shop
-        offers: "Offers", chests: "Boxes", mazziPin: "Decks & Pins", resources: "Resources",
-        redeemGift: "Redeem Gift", dailyOffers: "Daily Offers",
-        buyNow: "OPEN NOW", exchange: "EXCHANGE",
-        // Key Master
-        keys: "Keys", pieces: "Pieces", puzzleProgress: "Puzzle Progress",
-        eventChest: "Event Chest", openChest: "OPEN (1 🗝️)",
-        exclusivePins: "Exclusive Event Pins", eventDecks: "Event Decks",
-        // Settings
-        language: "Language / Lingua", langLabel: "Select interface language:", langSub: "Seleziona la lingua dell'interfaccia",
-        connection: "Connection", hideSync: "Hide sync badge", hideSyncSub: "Removes \"Synced\" badge bottom-left",
-        offlineBlock: "Offline blocker", offlineBlockSub: "Blocks game when not connected to internet",
-        account: "Account", resetData: "Reset progress", logout: "Logout",
-        // Game
-        cpu: "CPU", you: "YOU", scope: "SCOPAS", exit: "EXIT", deck: "DECK",
-        victory: "VICTORY!", defeat: "DEFEAT", draw: "DRAW", return: "RETURN",
-        cards: "Cards", denari: "Coins", settebello: "Seven of Coins", primiera: "Primiera", scopas: "Scopas",
-        // Profile
-        totalScopas: "Total Scopas", cardsTaken: "Cards Taken", victories: "Victories", level: "Level",
-        streakDays: "Consecutive days · Click for streak", claimReward: "Claim Reward",
-        // Streak
-        consecutiveDays: "Consecutive Days", nextPrize: "Next prize available in:",
-        // Trophy Road
-        trophyRoad: "Trophy Path", totalTrophies: "Total Trophies", win: "Win", tie: "Draw", lose: "Lose",
-        // Events
-        classics: "Classics", safe: "Safe", specials: "Specials", locked: "🔒",
-        scopaAce: "Ace Scopa", unlockAt: "Unlock at", available: "Available!",
-        scopaClassic: "Classic Scopa", standardMode: "Standard mode",
-        scopaSafe: "Safe Scopa", noTrophies: "No trophies at stake",
-        comingSoon: "Coming Soon...", soonDesc: "Special events will be available soon!"
-    },
-    de: {
-        // Sidebar
-        lobby: "Lobby", decks: "Decks", shop: "laden", trophies: "Pfad", 
-        keymaster: "Key Master", events: "Veranstaltungen", settings: "Einstellungen",
-        // Resources
-        coins: "Münzen", gems: "Edelsteine", tickets: "Tickets", wins: "GEWINNT",
-        // Lobby
-        deckInUse: "DECK IN BENUTZUNG", play: "SPIELEN", classic: "Klassisch",
-        // Shop
-        offers: "Angebote", chests: "Kisten", mazziPin: "Decks & Pins", resources: "Ressourcen",
-        redeemGift: "Geschenk einlösen", dailyOffers: "Tägliche Angebote",
-        buyNow: "JETZT GEÖFFNET", exchange: "Austausch",
-        // Key Master
-        keys: "Keys", pieces: "Pieces", puzzleProgress: "Puzzle Progress",
-        eventChest: "Event Chest", openChest: "OPEN (1 🗝️)",
-        exclusivePins: "Exclusive Event Pins", eventDecks: "Event Decks",
-        // Settings
-        language: "Language / Sprache", langLabel: "Sprache der Benutzeroberfläche auswählen:", langSub: "Wähle die Sprache der Benutzeroberfläche",
-        connection: "Verbindung", hideSync: "Synchronisierungsabzeichen ausblenden", hideSyncSub: "Entfernt das \"Synchronisiert\" Abzeichen unten links",
-        offlineBlock: "Offline-Blocker", offlineBlockSub: "Blockspiel funktioniert nicht, wenn keine Internetverbindung besteht",
-        account: "Konto", resetData: "Fortschritt zurücksetzen", logout: "Abmelden",
-        // Game
-        cpu: "CPU", you: "DU", scope: "SCOPAS", exit: "AUSFAHRT", deck: "DECK",
-        victory: "SIEG!", defeat: "NIEDERLAGE", draw: "ZEICHNEN", return: "Zurück",
-        cards: "Karten", denari: "Münzen", settebello: "Sieben der Münzen", primiera: "Primiera", scopas: "Scopas",
-        // Profile
-        totalScopas: "Total Scopas", cardsTaken: "Gezogene Karten", victories: "Siege", level: "Level",
-        streakDays: "Aufeinanderfolgende Tage · Für Serie klicken", claimReward: "Belohnung abholen",
-        // Streak
-        consecutiveDays: "Aufeinanderfolgende Tage", nextPrize: "Nächster Preis verfügbar in:",
-        // Trophy Road
-        trophyRoad: "Trophäenpfad", totalTrophies: "Gesamte Trophäen", win: "Gewinnen", tie: "ZEICHNEN", lose: "verlieren",
-        // Events
-        classics: "Classics", safe: "Safe", specials: "Specials", locked: "🔒",
-        scopaAce: "Ace Scopa", unlockAt: "Unlock at", available: "Available!",
-        scopaClassic: "Classic Scopa", standardMode: "Standard mode",
-        scopaSafe: "Safe Scopa", noTrophies: "No trophies at stake",
-        comingSoon: "Coming Soon...", soonDesc: "Special events will be available soon!"
-    }
+  it: {
+    // Menu Laterale
+    arena: "Lobby", decks: "Mazzi", shop: "Shop", trophies: "Cammino",
+    keymaster: "Key Master", events: "Eventi", settings: "Impostazioni", leaderboard: "Classifica", avvento: "Avvento",
+    // Top Bar
+    wins: "WIN",
+    // Lobby
+    deckInUse: "Mazzo in uso", play: "Gioca", classic: "Classico",
+    // Shop Tabs
+    offers: "Offerte", chests: "Buste", mazziPin: "Mazzi & Pin", resources: "Risorse",
+    // Shop Content
+    redeemGift: "Riscatta Regalo", dailyOffers: "Offerte del Giorno",
+    redeemBtn: "Riscatta", insertCode: "Inserisci codice...", buyNow: "APRI ORA", exchange: "SCAMBIA", claimFree: "Riscuoti GRATIS!", buyFor: "Compra",
+    resourceExchangeTitle: "Scambio Risorse", resourceExchangeDesc: "Converti le tue gemme in altre risorse utili!",
+    resourceTip: "Suggerimento: I Ticket servono per potenziare i mazzi al Livello 2!",
+    chestContent: "Cosa contiene:", chest1Content: "Mazzi Base", chest2Content: "Mazzi Rari garantiti", chest3Content: "Mazzi Epici garantiti",
+    shopCatalogDecks: "Catalogo Mazzi", shopCatalogPins: "Catalogo Pins",
+    // Key Master
+    keys: "Chiavi", pieces: "Pezzi", puzzleProgress: "Progresso Puzzle",
+    eventChest: "Cassa Evento", openChest: "APRI (1 🗝️)", lockedKeys: "🔒",
+    exclusivePins: "Pin Esclusivi Evento", eventDecks: "Mazzi Evento", obtained: "✅ OTTENUTO", getIt: "OTTIENI", redeem: "RISCATTA", insufficientPieces: "🔒 Pezzi insuff.",
+    // Settings
+    settingsTitle: "Impostazioni", accountData: "Account, connessione e dati.", backToLobby: "Torna alla Lobby",
+    language: "Lingua / Language", langLabel: "Seleziona la lingua dell'interfaccia:", langSub: "Select interface language",
+    connection: "Connessione", hideSync: "Nascondi badge sync", hideSyncSub: "Rimuove \"Sincronizzato\" in basso a sinistra",
+    offlineBlock: "Blocco offline", offlineBlockSub: "Blocca il gioco se non connesso a internet",
+    account: "Account", resetData: "Reset progressi", logout: "Disconnetti",
+    // Game
+    cpu: "CPU", you: "TU", scope: "SCOPE", exit: "ESCI", deck: "MAZZO",
+    victory: "VITTORIA!", defeat: "SCONFITTA", draw: "PARITÀ", return: "TORNA",
+    cards: "Carte", denari: "Denari", settebello: "Settebello", primiera: "Primiera", scopas: "Scope",
+    selectCard: "Seleziona una carta!",
+    // Profile
+    profile: "Profilo", totalScopas: "Scope Totali", cardsTaken: "Carte Prese", victories: "Vittorie", level: "Livello",
+    streakDays: "Giorni consecutivi · Clicca per la streak", claimReward: "Riscuoti Premio", claimedToday: "✅ Riscosso Oggi", close: "Chiudi",
+    // Streak
+    streakTitle: "Streak Giornaliera", consecutiveDays: "Giorni Consecutivi", nextPrize: "Prossimo premio disponibile tra:", prizeAvailable: "Premio disponibile! <span>Riscuoti ora!</span>",
+    // Trophy Road
+    trophyRoad: "Cammino dei Trofei", totalTrophies: "Trofei Totali", win: "Vinci", tie: "Pari", lose: "Perdi",
+    // Events
+    eventsTitle: "Eventi", classics: "Classici", safe: "Sicuri", specials: "Speciali", locked: "🔒",
+    scopaAce: "Scopa d'Assi", unlockAt: "Sblocca a", available: "Disponibile!",
+    scopaClassic: "Scopa Classica", standardMode: "Modalità standard",
+    scopaSafe: "Scopa Sicura", noTrophies: "Nessun trofeo in gioco",
+    comingSoon: "Prossimamente...", soonDesc: "Gli eventi speciali saranno disponibili presto!",
+    // Advent Calendar
+    adventTitle: "Calendario dell'Avvento", adventSubtitle: "25 Giorni di Regali", adventDesc: "Riscatta un premio ogni giorno fino a Natale! I premi arretrati rimangono disponibili.",
+    adventLocked: "Bloccato", adventClaimed: "Riscosso",
+    // Decks Panel
+    collection: "Collezione", decksTab: "Mazzi", pinsTab: "Pins", searchDeck: "Cerca mazzo per nome...", noResults: "Nessun mazzo trovato 😕",
+    yourPins: "I Tuoi Pins", goToShop: "Vai allo Shop",
+    inUse: "IN USO", eventExclusive: "🧩 Evento Key Master", lockedDeck: "🔒 Bloccato", select: "SELEZIONA", upgrade: "UPGRADE", maxLevel: "⭐ MAX",
+    // Deck Names
+    deck_classic: "Classico", deck_neon: "Cyber Neon", deck_gold: "Edizione Oro", deck_silver: "Argento Vivo",
+    deck_ancient: "Antico", deck_pixel: "Pixel Art", deck_cartoon: "Cartoon", deck_computer: "PC",
+    deck_ocean: "Sea King", deck_summer: "Estate", deck_panda: "Panda", deck_diamond: "Diamante",
+    deck_space: "Spazio", deck_vampire: "Vampiro", deck_jungle: "Giungla", deck_steampunk: "Steampunk",
+    deck_candy: "Caramella", deck_magma: "Magma", deck_aurora: "Aurora", deck_cyberpunk: "Cyber City",
+    deck_velvet: "Velvet", deck_explosion: "Big Bang", deck_trident: "Poseidon", deck_radioactive: "Nuclear",
+    deck_money: "Money", deck_urn: "Urn", deck_leaf: "Leaf", deck_balloon: "Balloon",
+    deck_basketball: "Basket", deck_fenice: "Fenice", deck_fantasma: "Fantasma", deck_maiale: "Maiale",
+    deck_pollo: "Gallo", deck_teddy: "Coso", deck_mrcat: "RL|MRcat", deck_brd: "RL|BRD",
+    deck_laserarena: "RL|Laser Arena", deck_wood: "Legno", deck_ice: "Ghiaccio", deck_fire: "Fuoco",
+    deck_water: "Acqua", deck_earth: "Terra", deck_air: "Aria", deck_matto: "Mazzo Matto",
+    deck_event_puzzle_1: "Puzzle", deck_event_puzzle_2: "KeyZone", deck_event_puzzle_3: "Key master",
+    deck_hero_marvel: "Marvel Red", deck_hero_dc: "DC Blue", deck_hero_anime: "Anime Power",
+    deck_hero_spider: "Spider Web", deck_hero_bat: "Dark Knight", deck_hero_cap: "Captain Stars",
+    deck_hero_hulk: "Hulk Smash", deck_hero_flash: "Flash Speed", deck_hero_aqua: "Aqua King", deck_hero_thor: "Thor Hammer",
+    deck_school_math: "Matematica", deck_school_art: "Arte", deck_school_history: "Storia",
+    deck_school_science: "Scienze", deck_school_geo: "Geografia", deck_school_book: "Libro",
+    deck_school_pencil: "Matita", deck_school_notebook: "Quaderno", deck_school_backpack: "Zaino", deck_school_grad: "Laurea",
+    deck_tech_code: "Coding", deck_tech_hacker: "Hacker", deck_tech_cpu: "CPU Chip",
+    deck_tech_wifi: "Wi-Fi", deck_tech_robot: "Robot", deck_tech_data: "Big Data",
+    deck_tech_binary: "Binary", deck_tech_glitch: "Glitch", deck_tech_neon: "Neon Tech", deck_tech_retro: "Retro PC",
+    deck_vehicle_red_car: "Auto Rossa", deck_vehicle_police_car: "Auto Polizia", deck_vehicle_bus: "Bus",
+    deck_farm_cow: "Mucca Pezzata", deck_farm_sheep: "Pecora Lanosa", deck_farm_duck: "Anatra Gialla",
+    deck_farm_horse: "Cavallo Brown", deck_farm_cat: "Gatto Nero", deck_farm_dog: "Cane Fedele",
+    deck_farm_rabbit: "Coniglio Bianco", deck_farm_rooster: "Gallo Colorato", deck_farm_pig: "Maiale Rosa",
+    deck_farm_tractor: "Trattore Verde", deck_farm_cinghiale: "Cinghiale",
+    deck_clippy: "Clippy", deck_gamepad: "Gamer", deck_mac: "Mac OS"
+  },
+  en: {
+    arena: "Lobby", decks: "Decks", shop: "Shop", trophies: "Path",
+    keymaster: "Key Master", events: "Events", settings: "Settings", leaderboard: "Leaderboard", avvento: "Advent",
+    wins: "WINS",
+    deckInUse: "Deck in use", play: "Play", classic: "Classic",
+    offers: "Offers", chests: "Boxes", mazziPin: "Decks & Pins", resources: "Resources",
+    redeemGift: "Redeem Gift", dailyOffers: "Daily Offers",
+    redeemBtn: "Redeem", insertCode: "Enter code...", buyNow: "OPEN NOW", exchange: "EXCHANGE", claimFree: "Claim FREE!", buyFor: "Buy",
+    resourceExchangeTitle: "Resource Exchange", resourceExchangeDesc: "Convert your gems into other useful resources!",
+    resourceTip: "Tip: Tickets are used to upgrade decks to Level 2!",
+    chestContent: "Contains:", chest1Content: "Base Decks", chest2Content: "Guaranteed Rare Decks", chest3Content: "Guaranteed Epic Decks",
+    shopCatalogDecks: "Deck Catalog", shopCatalogPins: "Pin Catalog",
+    keys: "Keys", pieces: "Pieces", puzzleProgress: "Puzzle Progress",
+    eventChest: "Event Chest", openChest: "OPEN (1 🗝️)", lockedKeys: "🔒",
+    exclusivePins: "Exclusive Event Pins", eventDecks: "Event Decks", obtained: "✅ OBTAINED", getIt: "GET IT", redeem: "REDEEM", insufficientPieces: "🔒 Insuff. Pieces",
+    settingsTitle: "Settings", accountData: "Account, connection and data.", backToLobby: "Back to Lobby",
+    language: "Language / Lingua", langLabel: "Select interface language:", langSub: "Seleziona la lingua dell'interfaccia",
+    connection: "Connection", hideSync: "Hide sync badge", hideSyncSub: "Removes \"Synced\" badge bottom-left",
+    offlineBlock: "Offline blocker", offlineBlockSub: "Blocks game when not connected to internet",
+    account: "Account", resetData: "Reset progress", logout: "Logout",
+    cpu: "CPU", you: "YOU", scope: "SCOPAS", exit: "EXIT", deck: "DECK",
+    victory: "VICTORY!", defeat: "DEFEAT", draw: "DRAW", return: "RETURN",
+    cards: "Cards", denari: "Coins", settebello: "Seven of Coins", primiera: "Primiera", scopas: "Scopas",
+    selectCard: "Select a card!",
+    profile: "Profile", totalScopas: "Total Scopas", cardsTaken: "Cards Taken", victories: "Victories", level: "Level",
+    streakDays: "Consecutive days · Click for streak", claimReward: "Claim Reward", claimedToday: "✅ Claimed Today", close: "Close",
+    streakTitle: "Daily Streak", consecutiveDays: "Consecutive Days", nextPrize: "Next prize available in:", prizeAvailable: "Prize available! <span>Claim now!</span>",
+    trophyRoad: "Trophy Path", totalTrophies: "Total Trophies", win: "Win", tie: "Draw", lose: "Lose",
+    eventsTitle: "Events", classics: "Classics", safe: "Safe", specials: "Specials", locked: "🔒",
+    scopaAce: "Ace Scopa", unlockAt: "Unlock at", available: "Available!",
+    scopaClassic: "Classic Scopa", standardMode: "Standard mode",
+    scopaSafe: "Safe Scopa", noTrophies: "No trophies at stake",
+    comingSoon: "Coming Soon...", soonDesc: "Special events will be available soon!",
+    adventTitle: "Advent Calendar", adventSubtitle: "25 Days of Gifts", adventDesc: "Claim a prize every day until Christmas! Backdated prizes remain available.",
+    adventLocked: "Locked", adventClaimed: "Claimed",
+    collection: "Collection", decksTab: "Decks", pinsTab: "Pins", searchDeck: "Search deck by name...", noResults: "No decks found 😕",
+    yourPins: "Your Pins", goToShop: "Go to Shop",
+    inUse: "IN USE", eventExclusive: "🧩 Key Master Event", lockedDeck: "🔒 Locked", select: "SELECT", upgrade: "UPGRADE", maxLevel: "⭐ MAX",
+    deck_classic: "Classic", deck_neon: "Cyber Neon", deck_gold: "Gold Edition", deck_silver: "Silver Live",
+    deck_ancient: "Ancient", deck_pixel: "Pixel Art", deck_cartoon: "Cartoon", deck_computer: "PC",
+    deck_ocean: "Sea King", deck_summer: "Summer", deck_panda: "Panda", deck_diamond: "Diamond",
+    deck_space: "Space", deck_vampire: "Vampire", deck_jungle: "Jungle", deck_steampunk: "Steampunk",
+    deck_candy: "Candy", deck_magma: "Magma", deck_aurora: "Aurora", deck_cyberpunk: "Cyber City",
+    deck_velvet: "Velvet", deck_explosion: "Big Bang", deck_trident: "Poseidon", deck_radioactive: "Nuclear",
+    deck_money: "Money", deck_urn: "Urn", deck_leaf: "Leaf", deck_balloon: "Balloon",
+    deck_basketball: "Basket", deck_fenice: "Phoenix", deck_fantasma: "Ghost", deck_maiale: "Pig",
+    deck_pollo: "Rooster", deck_teddy: "Thing", deck_mrcat: "RL|MRcat", deck_brd: "RL|BRD",
+    deck_laserarena: "RL|Laser Arena", deck_wood: "Wood", deck_ice: "Ice", deck_fire: "Fire",
+    deck_water: "Water", deck_earth: "Earth", deck_air: "Air", deck_matto: "Crazy Deck",
+    deck_event_puzzle_1: "Puzzle", deck_event_puzzle_2: "KeyZone", deck_event_puzzle_3: "Key master",
+    deck_hero_marvel: "Marvel Red", deck_hero_dc: "DC Blue", deck_hero_anime: "Anime Power",
+    deck_hero_spider: "Spider Web", deck_hero_bat: "Dark Knight", deck_hero_cap: "Captain Stars",
+    deck_hero_hulk: "Hulk Smash", deck_hero_flash: "Flash Speed", deck_hero_aqua: "Aqua King", deck_hero_thor: "Thor Hammer",
+    deck_school_math: "Math", deck_school_art: "Art", deck_school_history: "History",
+    deck_school_science: "Science", deck_school_geo: "Geography", deck_school_book: "Book",
+    deck_school_pencil: "Pencil", deck_school_notebook: "Notebook", deck_school_backpack: "Backpack", deck_school_grad: "Graduation",
+    deck_tech_code: "Coding", deck_tech_hacker: "Hacker", deck_tech_cpu: "CPU Chip",
+    deck_tech_wifi: "Wi-Fi", deck_tech_robot: "Robot", deck_tech_data: "Big Data",
+    deck_tech_binary: "Binary", deck_tech_glitch: "Glitch", deck_tech_neon: "Neon Tech", deck_tech_retro: "Retro PC",
+    deck_vehicle_red_car: "Red Car", deck_vehicle_police_car: "Police Car", deck_vehicle_bus: "Bus",
+    deck_farm_cow: "Spotted Cow", deck_farm_sheep: "Woolly Sheep", deck_farm_duck: "Yellow Duck",
+    deck_farm_horse: "Brown Horse", deck_farm_cat: "Black Cat", deck_farm_dog: "Loyal Dog",
+    deck_farm_rabbit: "White Rabbit", deck_farm_rooster: "Colorful Rooster", deck_farm_pig: "Pink Pig",
+    deck_farm_tractor: "Green Tractor", deck_farm_cinghiale: "Boar",
+    deck_clippy: "Clippy", deck_gamepad: "Gamer", deck_mac: "Mac OS"
+  },
+  de: {
+    arena: "Lobby", decks: "Decks", shop: "Laden", trophies: "Pfad",
+    keymaster: "Key Master", events: "Veranstaltungen", settings: "Einstellungen", leaderboard: "Rangliste", avvento: "Advent",
+    wins: "GEWINNT",
+    deckInUse: "Deck in Benutzung", play: "Spielen", classic: "Klassisch",
+    offers: "Angebote", chests: "Kisten", mazziPin: "Decks & Pins", resources: "Ressourcen",
+    redeemGift: "Geschenk einlösen", dailyOffers: "Tägliche Angebote",
+    redeemBtn: "Einlösen", insertCode: "Code eingeben...", buyNow: "JETZT ÖFFNEN", exchange: "Austausch", claimFree: "GRATIS holen!", buyFor: "Kaufen",
+    resourceExchangeTitle: "Ressourcentausch", resourceExchangeDesc: "Wandle deine Edelsteine in andere nützliche Ressourcen um!",
+    resourceTip: "Tipp: Tickets werden verwendet, um Decks auf Level 2 zu verbessern!",
+    chestContent: "Enthält:", chest1Content: "Basis Decks", chest2Content: "Garantierte Seltene Decks", chest3Content: "Garantierte Epische Decks",
+    shopCatalogDecks: "Deck-Katalog", shopCatalogPins: "Pin-Katalog",
+    keys: "Schlüssel", pieces: "Teile", puzzleProgress: "Puzzle Fortschritt",
+    eventChest: "Ereigniskiste", openChest: "ÖFFNEN (1 🗝️)", lockedKeys: "🔒",
+    exclusivePins: "Exklusive Event-Pins", eventDecks: "Event-Decks", obtained: "✅ ERHALTEN", getIt: "HOLEN", redeem: "EINLÖSEN", insufficientPieces: "🔒 Wenige Teile",
+    settingsTitle: "Einstellungen", accountData: "Konto, Verbindung und Daten.", backToLobby: "Zurück zur Lobby",
+    language: "Sprache", langLabel: "Sprache der Benutzeroberfläche auswählen:", langSub: "Wähle die Sprache der Benutzeroberfläche",
+    connection: "Verbindung", hideSync: "Synchronisierungsabzeichen ausblenden", hideSyncSub: "Entfernt das \"Synchronisiert\" Abzeichen unten links",
+    offlineBlock: "Offline-Blocker", offlineBlockSub: "Blockiert das Spiel ohne Internetverbindung",
+    account: "Konto", resetData: "Fortschritt zurücksetzen", logout: "Abmelden",
+    cpu: "CPU", you: "DU", scope: "SCOPAS", exit: "VERLASSEN", deck: "DECK",
+    victory: "SIEG!", defeat: "NIEDERLAGE", draw: "UNENTSCHIEDEN", return: "ZURÜCK",
+    cards: "Karten", denari: "Münzen", settebello: "Sieben der Münzen", primiera: "Primiera", scopas: "Scopas",
+    selectCard: "Wähle eine Karte!",
+    profile: "Profil", totalScopas: "Total Scopas", cardsTaken: "Gezogene Karten", victories: "Siege", level: "Level",
+    streakDays: "Aufeinanderfolgende Tage · Für Serie klicken", claimReward: "Belohnung abholen", claimedToday: "✅ Heute geholt", close: "Schließen",
+    streakTitle: "Tägliche Serie", consecutiveDays: "Aufeinanderfolgende Tage", nextPrize: "Nächster Preis verfügbar in:", prizeAvailable: "Preis verfügbar! <span>Jetzt holen!</span>",
+    trophyRoad: "Trophäenpfad", totalTrophies: "Gesamte Trophäen", win: "Gewinnen", tie: "Unentschieden", lose: "Verlieren",
+    eventsTitle: "Events", classics: "Klassiker", safe: "Sicher", specials: "Spezial", locked: "🔒",
+    scopaAce: "Ass Scopa", unlockAt: "Freischalten bei", available: "Verfügbar!",
+    scopaClassic: "Klassische Scopa", standardMode: "Standardmodus",
+    scopaSafe: "Sichere Scopa", noTrophies: "Keine Trophäen auf dem Spiel",
+    comingSoon: "Demnächst...", soonDesc: "Spezielle Events bald verfügbar!",
+    adventTitle: "Adventskalender", adventSubtitle: "25 Tage Geschenke", adventDesc: "Löse jeden Tag bis Weihnachten einen Preis ein! Rückständige Preise bleiben verfügbar.",
+    adventLocked: "Gesperrt", adventClaimed: "Eingelöst",
+    collection: "Sammlung", decksTab: "Decks", pinsTab: "Pins", searchDeck: "Deck nach Name suchen...", noResults: "Keine Decks gefunden 😕",
+    yourPins: "Deine Pins", goToShop: "Zum Shop",
+    inUse: "IN BENUTZUNG", eventExclusive: "🧩 Key Master Event", lockedDeck: "🔒 Gesperrt", select: "AUSWÄHLEN", upgrade: "UPGRADE", maxLevel: "⭐ MAX",
+    deck_classic: "Klassisch", deck_neon: "Cyber Neon", deck_gold: "Gold Edition", deck_silver: "Silber",
+    deck_ancient: "Antik", deck_pixel: "Pixel Art", deck_cartoon: "Cartoon", deck_computer: "PC",
+    deck_ocean: "Meereskönig", deck_summer: "Sommer", deck_panda: "Panda", deck_diamond: "Diamant",
+    deck_space: "Weltraum", deck_vampire: "Vampir", deck_jungle: "Dschungel", deck_steampunk: "Steampunk",
+    deck_candy: "Süßigkeit", deck_magma: "Magma", deck_aurora: "Aurora", deck_cyberpunk: "Cyber Stadt",
+    deck_velvet: "Samt", deck_explosion: "Knall", deck_trident: "Poseidon", deck_radioactive: "Nuklear",
+    deck_money: "Geld", deck_urn: "Urne", deck_leaf: "Blatt", deck_balloon: "Ballon",
+    deck_basketball: "Basketball", deck_fenice: "Phönix", deck_fantasma: "Geist", deck_maiale: "Schwein",
+    deck_pollo: "Hahn", deck_teddy: "Ding", deck_mrcat: "RL|MRcat", deck_brd: "RL|BRD",
+    deck_laserarena: "RL|Laser Arena", deck_wood: "Holz", deck_ice: "Eis", deck_fire: "Feuer",
+    deck_water: "Wasser", deck_earth: "Erde", deck_air: "Luft", deck_matto: "Verrücktes Deck",
+    deck_event_puzzle_1: "Puzzle", deck_event_puzzle_2: "KeyZone", deck_event_puzzle_3: "Key master",
+    deck_hero_marvel: "Marvel Rot", deck_hero_dc: "DC Blau", deck_hero_anime: "Anime Kraft",
+    deck_hero_spider: "Spinnennetz", deck_hero_bat: "Dunkler Ritter", deck_hero_cap: "Kapitän Sterne",
+    deck_hero_hulk: "Hulk Zerschmettern", deck_hero_flash: "Flash Geschwindigkeit", deck_hero_aqua: "Aqua König", deck_hero_thor: "Thor Hammer",
+    deck_school_math: "Mathe", deck_school_art: "Kunst", deck_school_history: "Geschichte",
+    deck_school_science: "Wissenschaft", deck_school_geo: "Geografie", deck_school_book: "Buch",
+    deck_school_pencil: "Bleistift", deck_school_notebook: "Notizbuch", deck_school_backpack: "Rucksack", deck_school_grad: "Abschluss",
+    deck_tech_code: "Codierung", deck_tech_hacker: "Hacker", deck_tech_cpu: "CPU Chip",
+    deck_tech_wifi: "WLAN", deck_tech_robot: "Roboter", deck_tech_data: "Big Data",
+    deck_tech_binary: "Binär", deck_tech_glitch: "Glitch", deck_tech_neon: "Neon Tech", deck_tech_retro: "Retro PC",
+    deck_vehicle_red_car: "Rotes Auto", deck_vehicle_police_car: "Polizeiauto", deck_vehicle_bus: "Bus",
+    deck_farm_cow: "Gefleckte Kuh", deck_farm_sheep: "Wolliges Schaf", deck_farm_duck: "Gelbe Ente",
+    deck_farm_horse: "Braunes Pferd", deck_farm_cat: "Schwarze Katze", deck_farm_dog: "Treuer Hund",
+    deck_farm_rabbit: "Weißes Kaninchen", deck_farm_rooster: "Bunter Hahn", deck_farm_pig: "Rosa Schwein",
+    deck_farm_tractor: "Grüner Traktor", deck_farm_cinghiale: "Wildschwein",
+    deck_clippy: "Clippy", deck_gamepad: "Gamer", deck_mac: "Mac OS"
+  },
+  esp: {
+    arena: "Vestíbulo", decks: "Barajas", shop: "Tienda", trophies: "Camino",
+    keymaster: "Key Master", events: "Eventos", settings: "Configuración", leaderboard: "Clasificación", avvento: "Adviento",
+    wins: "VICTORIAS",
+    deckInUse: "Baraja en uso", play: "Jugar", classic: "Clásico",
+    offers: "Ofertas", chests: "Cofres", mazziPin: "Barajas y Pines", resources: "Recursos",
+    redeemGift: "Canjear regalo", dailyOffers: "Ofertas diarias",
+    redeemBtn: "Canjear", insertCode: "Introduce código...", buyNow: "ABRIR AHORA", exchange: "INTERCAMBIO", claimFree: "¡Reclamar GRATIS!", buyFor: "Comprar",
+    resourceExchangeTitle: "Intercambio de Recursos", resourceExchangeDesc: "¡Convierte tus gemas en otros recursos útiles!",
+    resourceTip: "Consejo: ¡Los Tickets sirven para mejorar las barajas al Nivel 2!",
+    chestContent: "Contiene:", chest1Content: "Barajas Base", chest2Content: "Barajas Raras garantizadas", chest3Content: "Barajas Épicas garantizadas",
+    shopCatalogDecks: "Catálogo de Barajas", shopCatalogPins: "Catálogo de Pines",
+    keys: "Llaves", pieces: "Piezas", puzzleProgress: "Progreso del Puzzle",
+    eventChest: "Cofre de Evento", openChest: "ABRIR (1 🗝️)", lockedKeys: "🔒",
+    exclusivePins: "Pines Exclusivos del Evento", eventDecks: "Barajas de Evento", obtained: "✅ OBTENIDO", getIt: "OBTENER", redeem: "CANJEAR", insufficientPieces: "🔒 Pocas piezas",
+    settingsTitle: "Configuración", accountData: "Cuenta, conexión y datos.", backToLobby: "Volver al Vestíbulo",
+    language: "Idioma", langLabel: "Seleccionar el idioma de la interfaz:", langSub: "Elige el idioma de la interfaz",
+    connection: "Conexión", hideSync: "Ocultar insignia de sincronización", hideSyncSub: "Elimina la insignia de \"Sincronizado\" abajo a la izquierda",
+    offlineBlock: "Bloqueador sin conexión", offlineBlockSub: "Bloquea el juego si no hay conexión a internet",
+    account: "Cuenta", resetData: "Restablecer progreso", logout: "Cerrar sesión",
+    cpu: "CPU", you: "TÚ", scope: "SCOPAS", exit: "SALIR", deck: "BARAJA",
+    victory: "¡VICTORIA!", defeat: "DERROTA", draw: "EMPATE", return: "VOLVER",
+    cards: "Cartas", denari: "Oros", settebello: "Siete de Oros", primiera: "Primera", scopas: "Scopas",
+    selectCard: "¡Selecciona una carta!",
+    profile: "Perfil", totalScopas: "Total de Scopas", cardsTaken: "Cartas Recogidas", victories: "Victorias", level: "Nivel",
+    streakDays: "Días consecutivos · Haz clic para ver la racha", claimReward: "Reclamar recompensa", claimedToday: "✅ Reclamado Hoy", close: "Cerrar",
+    streakTitle: "Racha Diaria", consecutiveDays: "Días consecutivos", nextPrize: "Próximo premio disponible en:", prizeAvailable: "¡Premio disponible! <span>¡Reclamar ahora!</span>",
+    trophyRoad: "Camino de Trofeos", totalTrophies: "Trofeos totales", win: "Ganar", tie: "Empatar", lose: "Perder",
+    eventsTitle: "Eventos", classics: "Clásicos", safe: "Seguro", specials: "Especiales", locked: "🔒",
+    scopaAce: "Scopa As", unlockAt: "Desbloquear en", available: "¡Disponible!",
+    scopaClassic: "Scopa Clásica", standardMode: "Modo estándar",
+    scopaSafe: "Scopa Segura", noTrophies: "Sin trofeos en juego",
+    comingSoon: "Próximamente...", soonDesc: "¡Los eventos especiales estarán disponibles pronto!",
+    adventTitle: "Calendario de Adviento", adventSubtitle: "25 Días de Regalos", adventDesc: "¡Reclama un premio cada día hasta Navidad! Los premios atrasados siguen disponibles.",
+    adventLocked: "Bloqueado", adventClaimed: "Reclamado",
+    collection: "Colección", decksTab: "Barajas", pinsTab: "Pines", searchDeck: "Buscar baraja por nombre...", noResults: "No se encontraron barajas 😕",
+    yourPins: "Tus Pines", goToShop: "Ir a la Tienda",
+    inUse: "EN USO", eventExclusive: "🧩 Evento Key Master", lockedDeck: "🔒 Bloqueado", select: "SELECCIONAR", upgrade: "MEJORAR", maxLevel: "⭐ MÁX",
+    deck_classic: "Clásico", deck_neon: "Cyber Neon", deck_gold: "Edición Oro", deck_silver: "Plata Viva",
+    deck_ancient: "Antiguo", deck_pixel: "Arte Pixel", deck_cartoon: "Dibujo", deck_computer: "PC",
+    deck_ocean: "Rey del Mar", deck_summer: "Verano", deck_panda: "Panda", deck_diamond: "Diamante",
+    deck_space: "Espacio", deck_vampire: "Vampiro", deck_jungle: "Selva", deck_steampunk: "Steampunk",
+    deck_candy: "Caramelo", deck_magma: "Magma", deck_aurora: "Aurora", deck_cyberpunk: "Ciudad Cyber",
+    deck_velvet: "Terciopelo", deck_explosion: "Gran Explosión", deck_trident: "Poseidón", deck_radioactive: "Nuclear",
+    deck_money: "Dinero", deck_urn: "Urna", deck_leaf: "Hoja", deck_balloon: "Globo",
+    deck_basketball: "Baloncesto", deck_fenice: "Fénix", deck_fantasma: "Fantasma", deck_maiale: "Cerdo",
+    deck_pollo: "Gallo", deck_teddy: "Cosa", deck_mrcat: "RL|MRcat", deck_brd: "RL|BRD",
+    deck_laserarena: "RL|Laser Arena", deck_wood: "Madera", deck_ice: "Hielo", deck_fire: "Fuego",
+    deck_water: "Agua", deck_earth: "Tierra", deck_air: "Aire", deck_matto: "Baraja Loca",
+    deck_event_puzzle_1: "Puzzle", deck_event_puzzle_2: "KeyZone", deck_event_puzzle_3: "Key master",
+    deck_hero_marvel: "Marvel Rojo", deck_hero_dc: "DC Azul", deck_hero_anime: "Poder Anime",
+    deck_hero_spider: "Telaraña", deck_hero_bat: "Caballero Oscuro", deck_hero_cap: "Capitán Estrellas",
+    deck_hero_hulk: "Hulk Aplasta", deck_hero_flash: "Velocidad Flash", deck_hero_aqua: "Rey Aqua", deck_hero_thor: "Martillo Thor",
+    deck_school_math: "Matemáticas", deck_school_art: "Arte", deck_school_history: "Historia",
+    deck_school_science: "Ciencias", deck_school_geo: "Geografía", deck_school_book: "Libro",
+    deck_school_pencil: "Lápiz", deck_school_notebook: "Cuaderno", deck_school_backpack: "Mochila", deck_school_grad: "Graduación",
+    deck_tech_code: "Código", deck_tech_hacker: "Hacker", deck_tech_cpu: "Chip CPU",
+    deck_tech_wifi: "Wi-Fi", deck_tech_robot: "Robot", deck_tech_data: "Big Data",
+    deck_tech_binary: "Binario", deck_tech_glitch: "Glitch", deck_tech_neon: "Neón Tech", deck_tech_retro: "PC Retro",
+    deck_vehicle_red_car: "Coche Rojo", deck_vehicle_police_car: "Coche Policía", deck_vehicle_bus: "Autobús",
+    deck_farm_cow: "Vaca Manchada", deck_farm_sheep: "Oveja Lanuda", deck_farm_duck: "Pato Amarillo",
+    deck_farm_horse: "Caballo Marrón", deck_farm_cat: "Gato Negro", deck_farm_dog: "Perro Leal",
+    deck_farm_rabbit: "Conejo Blanco", deck_farm_rooster: "Gallo Colorido", deck_farm_pig: "Cerdo Rosa",
+    deck_farm_tractor: "Tractor Verde", deck_farm_cinghiale: "Jabalí",
+    deck_clippy: "Clippy", deck_gamepad: "Gamer", deck_mac: "Mac OS"
+  },
+  cn: {
+    arena: "大廳", decks: "牌組", shop: "商店", trophies: "獎盃之路",
+    keymaster: "鑰匙大師", events: "活動", settings: "設定", leaderboard: "排行榜", avvento: "降臨節",
+    wins: "勝場",
+    deckInUse: "使用中牌組", play: "遊玩", classic: "經典",
+    offers: "優惠", chests: "寶箱", mazziPin: "牌組與徽章", resources: "資源",
+    redeemGift: "兌換禮物", dailyOffers: "每日優惠",
+    redeemBtn: "兌換", insertCode: "輸入序號...", buyNow: "立即開啟", exchange: "交換", claimFree: "免費領取！", buyFor: "購買",
+    resourceExchangeTitle: "資源交換", resourceExchangeDesc: "將你的寶石轉換為其他實用資源！",
+    resourceTip: "提示：門票可用於將牌組升級至第 2 級！",
+    chestContent: "內容物：", chest1Content: "基礎牌組", chest2Content: "保證稀有牌組", chest3Content: "保證史詩牌組",
+    shopCatalogDecks: "牌組目錄", shopCatalogPins: "徽章目錄",
+    keys: "鑰匙", pieces: "碎片", puzzleProgress: "拼圖進度",
+    eventChest: "活動寶箱", openChest: "開啟 (1🗝️)", lockedKeys: "🔒",
+    exclusivePins: "活動專屬徽章", eventDecks: "活動牌組", obtained: "✅ 已獲得", getIt: "獲取", redeem: "兌換", insufficientPieces: "🔒 碎片不足",
+    settingsTitle: "設定", accountData: "帳號、連線與數據。", backToLobby: "返回大廳",
+    language: "語言", langLabel: "選擇介面語言：", langSub: "選擇介面顯示語言",
+    connection: "連線", hideSync: "隱藏同步標誌", hideSyncSub: "移除左下角的「已同步」標誌",
+    offlineBlock: "離線封鎖", offlineBlockSub: "若無網路連線則封鎖遊戲",
+    account: "帳號", resetData: "重置進度", logout: "登出",
+    cpu: "電腦", you: "你", scope: "SCOPE", exit: "離開", deck: "牌組",
+    victory: "勝利！", defeat: "失敗", draw: "平局", return: "返回",
+    cards: "紙牌", denari: "金幣花色", settebello: "金幣七", primiera: "Primiera", scopas: "Scopas",
+    selectCard: "請選擇一張牌！",
+    profile: "個人檔案", totalScopas: "Scopas 總數", cardsTaken: "獲得牌數", victories: "勝場", level: "等級",
+    streakDays: "連續登入天數 · 點擊查看紀錄", claimReward: "領取獎勵", claimedToday: "✅ 今日已領取", close: "關閉",
+    streakTitle: "每日連勝", consecutiveDays: "連續天數", nextPrize: "下一個獎勵將於：", prizeAvailable: "獎勵已可用！<span>立即領取！</span>",
+    trophyRoad: "獎盃之路", totalTrophies: "總獎盃數", win: "勝", tie: "平", lose: "敗",
+    eventsTitle: "活動", classics: "經典", safe: "安全模式", specials: "特殊", locked: "🔒",
+    scopaAce: "Scopa Ace", unlockAt: "解鎖於", available: "已可用！",
+    scopaClassic: "經典 Scopa", standardMode: "標準模式",
+    scopaSafe: "安全 Scopa", noTrophies: "無獎盃賭注",
+    comingSoon: "即將推出...", soonDesc: "特殊活動即將上線！",
+    adventTitle: "降臨節日曆", adventSubtitle: "25 天禮物驚喜", adventDesc: "聖誕節前每天領取一個獎勵！錯過的天數仍可補領。",
+    adventLocked: "未解鎖", adventClaimed: "已領取",
+    collection: "收藏館", decksTab: "牌組", pinsTab: "徽章", searchDeck: "搜尋牌組名稱...", noResults: "未找到牌組 😕",
+    yourPins: "我的徽章", goToShop: "前往商店",
+    inUse: "使用中", eventExclusive: "🧩 鑰匙大師活動", lockedDeck: "🔒 未解鎖", select: "選擇", upgrade: "升級", maxLevel: "⭐ 滿級",
+    deck_classic: "經典", deck_neon: "賽博霓虹", deck_gold: "黃金版", deck_silver: "活銀",
+    deck_ancient: "遠古", deck_pixel: "像素藝術", deck_cartoon: "卡通", deck_computer: "電腦",
+    deck_ocean: "海洋之王", deck_summer: "夏日", deck_panda: "熊貓", deck_diamond: "鑽石",
+    deck_space: "太空", deck_vampire: "吸血鬼", deck_jungle: "叢林", deck_steampunk: "蒸汽龐克",
+    deck_candy: "糖果", deck_magma: "岩漿", deck_aurora: "極光", deck_cyberpunk: "賽博城市",
+    deck_velvet: "天鵝絨", deck_explosion: "大爆炸", deck_trident: "波塞頓", deck_radioactive: "核能",
+    deck_money: "金錢", deck_urn: "甕", deck_leaf: "葉子", deck_balloon: "氣球",
+    deck_basketball: "籃球", deck_fenice: "鳳凰", deck_fantasma: "幽靈", deck_maiale: "豬",
+    deck_pollo: "公雞", deck_teddy: "泰迪熊", deck_mrcat: "RL|MRcat", deck_brd: "RL|BRD",
+    deck_laserarena: "RL|雷射競技場", deck_wood: "木頭", deck_ice: "冰", deck_fire: "火",
+    deck_water: "水", deck_earth: "土", deck_air: "風", deck_matto: "瘋狂牌組",
+    deck_event_puzzle_1: "拼圖", deck_event_puzzle_2: "KeyZone", deck_event_puzzle_3: "鑰匙大師",
+    deck_hero_marvel: "漫威紅", deck_hero_dc: "DC 藍", deck_hero_anime: "動漫之力",
+    deck_hero_spider: "蜘蛛絲", deck_hero_bat: "黑暗騎士", deck_hero_cap: "星條旗隊長",
+    deck_hero_hulk: "浩克粉碎", deck_hero_flash: "閃電速度", deck_hero_aqua: "水行俠", deck_hero_thor: "索爾之錘",
+    deck_school_math: "數學", deck_school_art: "藝術", deck_school_history: "歷史",
+    deck_school_science: "科學", deck_school_geo: "地理", deck_school_book: "書本",
+    deck_school_pencil: "鉛筆", deck_school_notebook: "筆記本", deck_school_backpack: "書包", deck_school_grad: "畢業",
+    deck_tech_code: "程式碼", deck_tech_hacker: "駭客", deck_tech_cpu: "CPU 晶片",
+    deck_tech_wifi: "Wi-Fi", deck_tech_robot: "機器人", deck_tech_data: "大數據",
+    deck_tech_binary: "二進位", deck_tech_glitch: "故障藝術", deck_tech_neon: "科技霓虹", deck_tech_retro: "復古電腦",
+    deck_vehicle_red_car: "紅色跑車", deck_vehicle_police_car: "警車", deck_vehicle_bus: "巴士",
+    deck_farm_cow: "花斑牛", deck_farm_sheep: "綿羊", deck_farm_duck: "黃鴨",
+    deck_farm_horse: "棕色馬", deck_farm_cat: "黑貓", deck_farm_dog: "忠犬",
+    deck_farm_rabbit: "白兔", deck_farm_rooster: "彩色公雞", deck_farm_pig: "粉紅豬",
+    deck_farm_tractor: "綠色拖拉機", deck_farm_cinghiale: "野豬",
+    deck_clippy: "Clippy", deck_gamepad: "玩家", deck_mac: "Mac OS"
+  }
 };
 
 let currentLang = 'it';
@@ -4405,8 +4529,9 @@ function changeLanguage(lang) {
     if (select) select.value = lang;
 }
 
+// 1. APPLICA TRADUZIONI COMPLETO
 function applyTranslations() {
-    // Menu Laterale
+    // 1. MENU LATERALE
     const menuBtns = document.querySelectorAll('.menu-btn');
     menuBtns.forEach(btn => {
         const panel = btn.dataset.panel;
@@ -4418,41 +4543,46 @@ function applyTranslations() {
         }
     });
 
-    // Risorse Top Bar
+    // 2. RISORSE TOP BAR
     const winBar = document.querySelector('.daily-wins-bar span');
     if (winBar) winBar.innerText = t('wins') + ':';
 
-    // Lobby
+    // 3. LOBBY
     const deckLabel = document.querySelector('.lobby-deck-label');
     if (deckLabel) deckLabel.innerText = t('deckInUse');
-    
     const playBtn = document.querySelector('.lobby-play-btn');
     if (playBtn) playBtn.innerText = t('play');
 
-    // Shop Tabs
+    // 4. SHOP TABS
     document.querySelectorAll('.shop-tab-btn').forEach(btn => {
         const tab = btn.dataset.shoptab;
         if (tab === 'offerte') btn.innerHTML = '🎁 ' + t('offers');
-        if (tab === 'buste') btn.innerHTML = ' ' + t('chests');
+        if (tab === 'buste') btn.innerHTML = '📦 ' + t('chests');
         if (tab === 'mazzi-pin') btn.innerHTML = '🃏 ' + t('mazziPin');
         if (tab === 'risorse') btn.innerHTML = '💱 ' + t('resources');
     });
 
-    // Key Master
-    const kmTitle = document.querySelector('.keymaster-title');
-    if (kmTitle) kmTitle.innerHTML = '️ KEY MASTER';
-    
-    const kmSubtitle = document.querySelector('.keymaster-subtitle');
-    if (kmSubtitle) kmSubtitle.innerText = currentLang === 'en' ? 'Collect keys, open chests, complete the puzzle!' : 'Raccogli chiavi, apri casse, completa il puzzle!';
+    // 5. SHOP - SCAMBIO RISORSE
+    const resourceTitle = document.querySelector('#shoptab-risorse h2');
+    if (resourceTitle) resourceTitle.innerHTML = '💱 ' + t('resourceExchangeTitle');
+    const resourceDesc = document.querySelector('#shoptab-risorse p');
+    if (resourceDesc) resourceDesc.innerText = t('resourceExchangeDesc');
+    const resourceTip = document.querySelector('#shoptab-risorse div:last-child div');
+    if (resourceTip) resourceTip.innerHTML = '💡 <strong>' + (currentLang === 'it' ? 'Suggerimento:' : currentLang === 'en' ? 'Tip:' : currentLang === 'de' ? 'Tipp:' : 'Consejo:') + '</strong> ' + t('resourceTip');
 
-    // Settings Headers
+    // 6. KEY MASTER
+    const kmTitle = document.querySelector('.keymaster-title');
+    if (kmTitle) kmTitle.innerHTML = '🗝️ KEY MASTER';
+    
+    // 7. SETTINGS HEADERS & LABELS
     document.querySelectorAll('.friend-club-box h3').forEach(h3 => {
-        if (h3.innerText.includes('Lingua') || h3.innerText.includes('Language')) h3.innerText = '🌍 ' + t('language');
-        if (h3.innerText.includes('Connessione') || h3.innerText.includes('Connection')) h3.innerText = '⚙️ ' + t('connection');
+        if (h3.innerText.includes('Lingua') || h3.innerText.includes('Language') || h3.innerText.includes('Sprache') || h3.innerText.includes('Idioma')) 
+            h3.innerText = '🌍 ' + t('language');
+        if (h3.innerText.includes('Connessione') || h3.innerText.includes('Connection') || h3.innerText.includes('Verbindung') || h3.innerText.includes('Conexión')) 
+            h3.innerText = '️ ' + t('connection');
         if (h3.innerText.includes('Account')) h3.innerText = '👤 ' + t('account');
     });
 
-    // Labels Settings Lingua
     const langLabel = document.querySelector('#language-select')?.previousElementSibling;
     if (langLabel) langLabel.innerText = t('langLabel');
     const langSub = document.querySelector('#language-select')?.nextElementSibling;
@@ -4464,7 +4594,6 @@ function applyTranslations() {
         syncToggleLabel.childNodes[0].textContent = t('hideSync') + ' ';
         syncToggleLabel.querySelector('small').innerText = t('hideSyncSub');
     }
-
     const blockerToggleLabel = document.querySelector('#toggle-connection-blocker')?.closest('.toggle-label');
     if (blockerToggleLabel) {
         blockerToggleLabel.childNodes[0].textContent = t('offlineBlock') + ' ';
@@ -4474,71 +4603,175 @@ function applyTranslations() {
     // Buttons Settings
     const resetBtn = document.querySelector('button[onclick="resetData()"]');
     if (resetBtn) resetBtn.innerText = '🔄 ' + t('resetData');
-    
     const logoutBtn = document.querySelector('.logout-btn');
     if (logoutBtn) logoutBtn.innerText = '🚪 ' + t('logout');
 
-    // Game Header
+    // 8. GAME HEADER
     const cpuScore = document.querySelector('#cpu-score')?.previousSibling;
     if (cpuScore) cpuScore.textContent = t('cpu') + ': ';
-    
     const youScore = document.querySelector('#player-score')?.previousSibling;
     if (youScore) youScore.textContent = t('you') + ': ';
-    
     const scopeText = document.querySelector('#scope-score')?.previousSibling;
     if (scopeText) scopeText.textContent = t('scope') + ': ';
-    
     const exitBtn = document.querySelector('button[onclick="quitGame()"]');
     if (exitBtn) exitBtn.innerText = t('exit');
-    
     const deckLabelGame = document.querySelector('.deck-zone div:last-child');
     if (deckLabelGame) deckLabelGame.innerText = t('deck');
 
-    // Result Modal
+    // Result Modal Titles
     const resTitle = document.getElementById('res-title');
     if (resTitle) {
-        if (resTitle.innerText === 'VITTORIA!') resTitle.innerText = t('victory');
-        else if (resTitle.innerText === 'SCONFITTA') resTitle.innerText = t('defeat');
-        else if (resTitle.innerText === 'PARITÀ') resTitle.innerText = t('draw');
+        if (resTitle.innerText === 'VITTORIA!' || resTitle.innerText === 'VICTORY!' || resTitle.innerText === 'SIEG!' || resTitle.innerText === '¡VICTORIA!') resTitle.innerText = t('victory');
+        else if (resTitle.innerText === 'SCONFITTA' || resTitle.innerText === 'DEFEAT' || resTitle.innerText === 'NIEDERLAGE' || resTitle.innerText === 'DERROTA') resTitle.innerText = t('defeat');
+        else if (resTitle.innerText === 'PARITÀ' || resTitle.innerText === 'DRAW' || resTitle.innerText === 'UNENTSCHIEDEN' || resTitle.innerText === 'EMPATE') resTitle.innerText = t('draw');
     }
-    
     const btnHome = document.querySelector('.btn-home');
-    if (btnHome && btnHome.innerText === 'TORNA') btnHome.innerText = t('return');
+    if (btnHome && (btnHome.innerText === 'TORNA' || btnHome.innerText === 'RETURN' || btnHome.innerText === 'Zurück' || btnHome.innerText === 'Volver')) btnHome.innerText = t('return');
 
-    // Profile Stats
+    // 9. PROFILE STATS
     const statLabels = document.querySelectorAll('.stat-label');
     if (statLabels[0]) statLabels[0].innerText = t('totalScopas');
     if (statLabels[1]) statLabels[1].innerText = t('cardsTaken');
     if (statLabels[2]) statLabels[2].innerText = t('victories');
     if (statLabels[3]) statLabels[3].innerText = t('level');
 
-    // Streak
+    // 10. STREAK
     const streakLabel = document.querySelector('.streak-hero-label');
     if (streakLabel) streakLabel.innerText = t('consecutiveDays');
     
-    const streakTimer = document.querySelector('.streak-hero-next');
-    if (streakTimer && !streakTimer.innerHTML.includes('Riscuoti') && !streakTimer.innerHTML.includes('Claim')) {
-        streakTimer.innerHTML = t('nextPrize') + ' <span>--:--:--</span>';
+    const claimBtn = document.getElementById('streak-claim-btn');
+    if (claimBtn) {
+        if (claimBtn.disabled) claimBtn.innerText = t('claimedToday');
+        else claimBtn.innerText = '🔥 ' + t('claimReward');
     }
 
-    const claimBtn = document.getElementById('streak-claim-btn');
-    if (claimBtn && !claimBtn.disabled) claimBtn.innerText = '🔥 ' + t('claimReward');
-
-    // Trophy Road
+    // 11. TROPHY ROAD
     const trophyHeader = document.querySelector('#panel-trophies .panel-header');
     if (trophyHeader) trophyHeader.innerText = t('trophyRoad');
-    
     const trophyLabel = document.querySelector('.trophy-label');
     if (trophyLabel) trophyLabel.innerText = t('totalTrophies');
 
-    // Events Tabs
+    // 12. EVENTS TABS
     const eventTabs = document.querySelectorAll('.events-tab-btn');
     if (eventTabs[0]) eventTabs[0].innerHTML = '🎮 ' + t('classics');
     if (eventTabs[1]) eventTabs[1].innerHTML = '🛡️ ' + t('safe') + ' <span class="lock-icon" id="lock-sicuri"></span>';
     if (eventTabs[2]) eventTabs[2].innerHTML = '⭐ ' + t('specials') + ' <span class="lock-icon" id="lock-speciali"></span>';
-
-    // Update lock icons text if needed
+    
     updateEventsUnlock();
+
+    // 13. EVENTS CONTENT (Prossimamente)
+    const comingSoonTitle = document.querySelector('#eventtab-speciali h3');
+    if (comingSoonTitle) comingSoonTitle.innerText = t('comingSoon');
+    const comingSoonDesc = document.querySelector('#eventtab-speciali p');
+    if (comingSoonDesc) comingSoonDesc.innerText = t('soonDesc');
+
+    // 14. ADVENT CALENDAR
+    const adventHeader = document.querySelector('.advent-header');
+    if (adventHeader) adventHeader.innerText = '🎁 ' + t('adventSubtitle') + ' 🎁';
+    const adventDesc = document.querySelector('#panel-avvento p');
+    if (adventDesc) adventDesc.innerText = t('adventDesc');
+    
+    // Aggiorna le celle del calendario già renderizzate
+    document.querySelectorAll('.advent-cell.locked .advent-label').forEach(el => el.innerText = t('adventLocked'));
+    document.querySelectorAll('.advent-cell.claimed .advent-label').forEach(el => el.innerText = t('adventClaimed'));
+
+    // 15. DECKS PANEL
+    const deckPanelTitle = document.getElementById('deck-panel-title');
+    if (deckPanelTitle) deckPanelTitle.innerText = t('collection');
+    
+    const tabDecks = document.getElementById('tab-btn-decks');
+    if (tabDecks) tabDecks.innerHTML = '🃏 ' + t('decksTab');
+    
+    const tabPins = document.getElementById('tab-btn-pins');
+    if (tabPins) tabPins.innerHTML = ' ' + t('pinsTab');
+
+    const searchInput = document.getElementById('deck-search-input');
+    if (searchInput) searchInput.placeholder = t('searchDeck');
+
+    const noResults = document.getElementById('no-results-decks');
+    if (noResults) noResults.innerText = t('noResults');
+
+    const pinsMyTitle = document.getElementById('pins-my-title');
+    if (pinsMyTitle) pinsMyTitle.innerText = t('yourPins');
+
+    const goShopBtn = document.getElementById('pins-go-shop-btn');
+    if (goShopBtn) goShopBtn.innerText = t('goToShop');
+
+    const pinsCatalogTitle = document.getElementById('pins-catalog-title');
+    if (pinsCatalogTitle) pinsCatalogTitle.innerText = t('catalogPins');
+
+    // 16. RIGENERA CONTENUTI DINAMICI (Cruciale!)
+    renderDecks();
+    renderShop();
+    renderPins();
+    renderKeyMasterPanel();
+    renderDailyShop();
+    renderAdventCalendar(); // Rigenera anche il calendario per applicare le traduzioni alle etichette
+}
+
+// 2. RENDER DECKS CON TRADUZIONE NOMI
+function renderDecks() {
+    const grid = document.getElementById('decks-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    DECKS.forEach(d => {
+        const owned = state.ownedDecks.includes(d.id);
+        const selected = state.selectedDeck === d.id;
+        const level = state.deckLevels[d.id] || 0;
+        const canUpgrade = d.upgradable && level < 2;
+        const el = document.createElement('div');
+        el.className = `card-item ${selected ? 'selected' : ''} ${!owned ? 'locked' : ''}`;
+        el.setAttribute('data-deck-id', d.id);
+        
+        // ✅ TRADUZIONE NOME MAZZO
+        const deckNameTranslated = t('deck_' + d.id) || d.name;
+        el.setAttribute('data-deck-name', deckNameTranslated.toLowerCase());
+        
+        el.onclick = () => selectDeck(d.id);
+        let textColor = ['classic','panda','steampunk','velvet','clippy','urn','basketball'].includes(d.id) ? 'black' : 'white';
+        
+        let actionHtml;
+        if (d.isEvent) {
+            if (!owned) {
+                actionHtml = `<div style="color:#e67e22;font-size:0.8rem;">🧩 Evento Key Master</div>`;
+            } else if (selected) {
+                actionHtml = `<div style="color:var(--secondary);font-size:0.8rem;">IN USO</div>${canUpgrade ? `<button class="btn-action buy" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();upgradeDeck('${d.id}')">UPGRADE LVL${level+1} (${level===0?1000:2500} 🎟️)</button>` : level > 0 ? `<div style="color:var(--gold);font-size:0.8rem;margin-top:5px;">⭐ MAX</div>` : ''}`;
+            } else {
+                actionHtml = `<button class="btn-action" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();selectDeck('${d.id}')">SELEZIONA</button>`;
+            }
+        } else if (!owned) {
+            actionHtml = `<div style="color:var(--danger);font-size:0.8rem;">🔒 Bloccato</div>`;
+        } else if (selected) {
+            actionHtml = `<div style="color:var(--secondary);font-size:0.8rem;">IN USO</div>${canUpgrade ? `<button class="btn-action buy" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();upgradeDeck('${d.id}')">UPGRADE LVL${level+1} (${level===0?1000:2500} 🎟️)</button>` : level > 0 ? `<div style="color:var(--gold);font-size:0.8rem;margin-top:5px;">⭐ MAX</div>` : ''}`;
+        } else {
+            actionHtml = `<button class="btn-action" style="margin-top:5px;font-size:0.8rem;" onclick="event.stopPropagation();selectDeck('${d.id}')">SELEZIONA</button>`;
+        }
+        
+        // ✅ USA IL NOME TRADOTTO
+        el.innerHTML = `<div class="item-preview skin-${d.id}" style="color:${textColor}">${d.icon}</div><div style="font-weight:bold;font-size:0.9rem;">${deckNameTranslated} ${level > 0 ? `<span style="color:var(--gold)">LVL${level}</span>` : ''}</div>${actionHtml}`;
+        grid.appendChild(el);
+    });
+}
+
+// 3. SWITCH DECK TAB AGGIORNATO
+function switchDeckTab(tab) {
+    const decksContainer = document.getElementById('decks-grid-container');
+    const pinsContainer = document.getElementById('pins-grid-container');
+    const tabs = document.querySelectorAll('#panel-decks .tab-btn');
+    
+    if (tab === 'decks') { 
+        decksContainer.style.display = 'block'; 
+        pinsContainer.style.display = 'none'; 
+        tabs[0].classList.add('active'); 
+        tabs[1].classList.remove('active'); 
+        renderDecks(); 
+    } else { 
+        decksContainer.style.display = 'none'; 
+        pinsContainer.style.display = 'block'; 
+        tabs[0].classList.remove('active'); 
+        tabs[1].classList.add('active'); 
+        renderPins(); 
+    }
 }
 
 // Override loadSettingsToggles per includere la lingua
@@ -4678,6 +4911,83 @@ function stealCardForDrake() {
     
     showNotify(msg);
 }
+function renderAdventCalendar() {
+    const grid = document.getElementById('advent-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const currentDay = getAdventDay();
+    const claimed = state.adventCalendarClaimed || [];
+    for (let i = 1; i <= 25; i++) {
+        const reward = ADVENT_REWARDS[i];
+        const isClaimed = claimed.includes(i);
+        const isLocked = i > currentDay;
+        const cell = document.createElement('div');
+        cell.className = `advent-cell ${isClaimed ? 'claimed' : ''} ${isLocked ? 'locked' : ''} ${(!isClaimed && !isLocked) ? 'available' : ''}`;
+        let content = `<div class="advent-day-num">${i}</div>`;
+        if (isClaimed) {
+            content += `<div class="advent-icon">✅</div><div class="advent-label">${t('adventClaimed')}</div>`;
+        } else if (isLocked) {
+            content += `<div class="advent-icon">🔒</div><div class="advent-label">${t('adventLocked')}</div>`;
+        } else {
+            content += `<div class="advent-icon">${reward.icon}</div><div class="advent-label">${reward.label}</div>`;
+            cell.onclick = () => claimAdventReward(i);
+        }
+        cell.innerHTML = content;
+        grid.appendChild(cell);
+    }
+}
+
+function claimAdventReward(day) {
+    const currentDay = getAdventDay();
+    if (day > currentDay) {
+        alert("Questo giorno non è ancora arrivato! 🎄");
+        return;
+    }
+    
+    if (state.adventCalendarClaimed.includes(day)) {
+        alert("Hai già riscattato questo premio!");
+        return;
+    }
+
+    const reward = ADVENT_REWARDS[day];
+    
+    // Erogazione Premio
+    switch(reward.type) {
+        case 'coins':
+            state.coins += reward.amount;
+            alert(`🎁 Giorno ${day}: +${reward.amount} Monete!`);
+            break;
+        case 'gems':
+            state.gems += reward.amount;
+            alert(`🎁 Giorno ${day}: +${reward.amount} Gemme!`);
+            break;
+        case 'tickets':
+            state.tickets += reward.amount;
+            alert(`🎁 Giorno ${day}: +${reward.amount} Ticket!`);
+            break;
+        case 'chest':
+            // Apri direttamente l'animazione della cassa
+            // Nota: assicurati che 'christmas' sia gestito in openChestAnimation o usa 'green' come fallback
+            let chestType = reward.chestType;
+            if (chestType === 'christmas' && typeof openChestAnimation === 'function') {
+                 // Se la christmas box non esiste ancora nel codice, usiamo una green come fallback temporaneo
+                 // oppure implementiamo la logica christmas box come discusso prima.
+                 // Per ora assumiamo che tu abbia aggiunto la logica christmas box.
+                 openChestAnimation(chestType);
+            } else {
+                openChestAnimation(chestType);
+            }
+            alert(`🎁 Giorno ${day}: Hai vinto una ${reward.label}!`);
+            break;
+    }
+
+    // Segna come riscattato
+    if (!state.adventCalendarClaimed) state.adventCalendarClaimed = [];
+    state.adventCalendarClaimed.push(day);
+    saveState();
+    renderAdventCalendar();
+    updateUI();
+}
 </script>
 
 <!-- ═══ PWA SERVICE WORKER REGISTRATION ═══ -->
@@ -4737,16 +5047,5 @@ enterFullscreen();
 document.body.removeEventListener('click', firstClick);
 }, { once: true });
 </script>
-<!-- ═══════════════════════════════════════════════════
-DRAKE OVERLAY (HALLOWEEN EVENT)
-═══════════════════════════════════════════════════ -->
-<!-- ═══════════════════════════════════════════════════
-DRAKE OVERLAY (SCOPA & DRAKE EVENT)
-═══════════════════════════════════════════════════ -->
-<div id="drake-overlay" class="drake-overlay">
-    <img src="drake.png" alt="Drake il Vampiro" class="drake-character-img">
-    <div class="drake-text">Drake ha rubato una carta!</div>
-    <div class="drake-subtext">Il turno passa all'avversario... 🦇</div>
-</div>
 </body>
 </html>
